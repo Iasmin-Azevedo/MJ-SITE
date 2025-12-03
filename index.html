@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MJ Terceirização & Serviços</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.0/build/spline-viewer.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Sora', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-red': '#b91c1c',
+                        'brand-dark': '#0f172a',
+                    },
+                    boxShadow: {
+                        'header': '0 4px 20px -5px rgba(0, 0, 0, 0.05)',
+                        'float': '0 20px 40px -10px rgba(0, 0, 0, 0.2)',
+                    },
+                    animation: {
+                        'scroll': 'scroll 40s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Sora', sans-serif; }
+        
+        .map-frame {
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+        .map-container:hover .map-frame {
+            filter: grayscale(0%);
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-white">
+
+    <header class="bg-white/90 backdrop-blur-lg shadow-header sticky top-0 z-50 border-b border-gray-100 transition-all">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <a href="#" class="flex items-center gap-2 group">
+                <img src="./logo mj.png" alt="Logo MJ" class="h-10 w-auto object-contain">
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-600 text-sm uppercase tracking-wide items-center">
+                <a href="#home" class="hover:text-brand-red transition-colors relative group">
+                    Início
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#servicos" class="hover:text-brand-red transition-colors relative group">
+                    Serviços
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#diferenciais" class="hover:text-brand-red transition-colors relative group">
+                    Por que nós?
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#localizacao" class="hover:text-brand-red transition-colors relative group">
+                    Localização
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-red transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" target="_blank" 
+               class="hidden md:flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-red-800 transition-all shadow-lg hover:shadow-red-200 transform hover:-translate-y-0.5">
+               <span>PEDIR ORÇAMENTO</span>
+               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+
+            <button class="md:hidden text-black">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-gray-100 pt-12 pb-20 lg:pt-24 lg:pb-32">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <div class="text-center lg:text-left z-10">
+                        <h1 class="text-4xl lg:text-6xl font-extrabold text-brand-dark leading-[1.1] mb-6 font-display">
+                            Tecnologia e Conforto para <span class="text-brand-red relative inline-block">
+                                Seu Ambiente
+                                <svg class="absolute w-full h-3 -bottom-1 left-0 text-red-200 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none"/></svg>
+                            </span>
+                        </h1>
+                        
+                        <p class="text-lg text-gray-600 mb-8 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
+                           Há quase 10 anos no mercado de prestação de serviços, oferecendo as melhores assistências em instalação, manutenção preventiva e corretiva na área de refrigeração nas regiões Norte e Nordeste do país.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" class="group bg-brand-red text-white px-8 py-4 rounded-lg font-bold hover:bg-red-800 transition-all shadow-xl shadow-red-100 flex items-center justify-center gap-3">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                                Orçamento Rápido
+                            </a>
+                            <a href="#servicos" class="px-8 py-4 rounded-lg font-bold text-gray-700 border border-gray-300 hover:border-brand-red hover:text-brand-red transition-colors bg-white shadow-sm hover:shadow-md">
+                                Conhecer Serviços
+                            </a>
+                        </div>
+                        
+                        <div class="mt-8 flex items-center justify-center lg:justify-start gap-6 text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Técnicos Certificados
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Atendimento Rápido
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[400px] lg:h-[600px] flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-red-100 to-transparent rounded-full blur-3xl opacity-40 -z-10"></div>
+                        
+                        <div class="relative w-64 h-64 md:w-96 md:h-96 flex items-center justify-center transform rotate-6 animate-float z-20">
+                            <img src="./logo mj - somente.PNG" 
+                                 alt="Logo MJ" 
+                                 class="w-full h-full object-contain filter drop-shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicos" class="py-24 bg-brand-dark text-white relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 max-w-2xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4 font-display">Nossos Serviços</h2>
+                    <p class="text-gray-400 text-lg">Soluções técnicas completas para climatização.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6">
+                    <div class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)] bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-red rounded-lg flex items-center justify-center mb-6 text-white group-hover:bg-white group-hover:text-brand-red transition-colors">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 font-display">Instalação</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-red-100">Instalação técnica de Splits, Multi-Splits, Cassete e Piso Teto seguindo rigorosamente o manual do fabricante.</p>
+                    </div>
+
+                    <div class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)] bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-red rounded-lg flex items-center justify-center mb-6 text-white group-hover:bg-white group-hover:text-brand-red transition-colors">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 font-display">Manutenção Corretiva</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-red-100">Diagnóstico preciso e reparo rápido de falhas para restabelecer o conforto térmico do ambiente.</p>
+                    </div>
+
+                    <div class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)] bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-red rounded-lg flex items-center justify-center mb-6 text-white group-hover:bg-white group-hover:text-brand-red transition-colors">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 font-display">Manutenção Preventiva</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-red-100">Limpeza química e higienização profunda para evitar problemas futuros e economizar energia.</p>
+                    </div>
+
+                    <div class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)] bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-red rounded-lg flex items-center justify-center mb-6 text-white group-hover:bg-white group-hover:text-brand-red transition-colors">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 font-display">Elaboração de Projetos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-red-100">Planejamento de infraestrutura e cálculo de carga térmica para obras residenciais e comerciais.</p>
+                    </div>
+
+                    <div class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-1.5rem)] bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-red rounded-lg flex items-center justify-center mb-6 text-white group-hover:bg-white group-hover:text-brand-red transition-colors">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 font-display">Contratos de Manutenção</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed group-hover:text-red-100">Gestão completa do sistema de ar condicionado (PMOC) para empresas, garantindo conformidade legal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50 border-b border-gray-200 overflow-hidden">
+            <div class="container mx-auto px-6 mb-10 text-center">
+                <span class="text-brand-red font-bold uppercase tracking-wider text-xs">Qualidade Garantida</span>
+                <h3 class="text-2xl font-bold text-gray-900 font-display mt-2">Trabalhamos com todas as marcas</h3>
+            </div>
+            <div class="relative w-full">
+                <div class="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-gray-50 to-transparent z-10"></div>
+                <div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-gray-50 to-transparent z-10"></div>
+                <div class="flex animate-scroll w-[200%]"> 
+                    <div class="flex gap-12 md:gap-20 items-center whitespace-nowrap px-8">
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Elgin</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Midea</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Consul</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Fujitsu</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Comfee</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Electrolux</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Samsung</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">LG</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Carrier</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Springer</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Philco</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Gree</span>
+
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Elgin</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Midea</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Consul</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Fujitsu</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Comfee</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Electrolux</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Samsung</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">LG</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Carrier</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Springer</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Philco</span>
+                        <span class="text-3xl md:text-4xl font-bold text-gray-300 font-display hover:text-brand-red transition-colors cursor-default">Gree</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diferenciais" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-brand-red font-bold uppercase tracking-wider text-sm">Compromisso MJ</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mt-2 mb-4 font-display">Por que nos escolher?</h2>
+                    <div class="w-24 h-1 bg-brand-red mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Produtos Certificados</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Equipe Técnica Qualificada</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Melhor Preço do Mercado</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">PMOC Digital</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Qualidade</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Seriedade</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Comprometimento</h3>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-transparent hover:border-brand-red hover:bg-white hover:shadow-lg transition-all duration-300 group">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-gray-900 group-hover:text-brand-red transition-colors">Pontualidade</h3>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="setores" class="bg-gray-50 py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-brand-red font-bold uppercase tracking-wider text-sm">Nossa Experiência</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mt-2 mb-4 font-display">Onde Atuamos</h2>
+                    <div class="w-24 h-1 bg-brand-red mx-auto mb-6 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-b-4 border-transparent hover:border-brand-red group hover:-translate-y-1">
+                        <div class="mb-6 bg-red-50 w-fit p-3 rounded-lg group-hover:bg-brand-red transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-red group-hover:text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 font-display">Órgãos Públicos</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Especialistas em licitações e contratos públicos. Documentação 100% em dia.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-b-4 border-transparent hover:border-brand-red group hover:-translate-y-1">
+                        <div class="mb-6 bg-red-50 w-fit p-3 rounded-lg group-hover:bg-brand-red transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-red group-hover:text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 font-display">Empresas</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Climatização corporativa e industrial. Contratos de manutenção para produtividade.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-b-4 border-transparent hover:border-brand-red group hover:-translate-y-1">
+                        <div class="mb-6 bg-red-50 w-fit p-3 rounded-lg group-hover:bg-brand-red transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-red group-hover:text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.499 5.24 50.552 50.552 0 00-2.658.813m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 font-display">Educação</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Conforto térmico ideal para aprendizado. Limpeza especializada para saúde.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-b-4 border-transparent hover:border-brand-red group hover:-translate-y-1">
+                        <div class="mb-6 bg-red-50 w-fit p-3 rounded-lg group-hover:bg-brand-red transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-brand-red group-hover:text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900 font-display">Residencial</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Instalação limpa de Splits, Inverter e VRF. Cuidado total com o acabamento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="localizacao" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <span class="text-brand-red font-bold uppercase tracking-wider text-sm">Fale Conosco</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mt-2 font-display">Nossa Localização</h2>
+                    <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Visite nossa sede ou entre em contato.</p>
+                </div>
+
+                <div class="relative w-full h-[500px] rounded-3xl overflow-hidden shadow-float map-container group">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197586021576!2d-46.6565!3d-23.5615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzQxLjQiUyA0NsKwMzknMjMuNCJX!5e0!3m2!1spt-BR!2sbr!4v1600000000000!5m2!1spt-BR!2sbr" 
+                        class="absolute inset-0 w-full h-full border-0 map-frame" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent md:hidden pointer-events-none"></div>
+
+                    <div class="absolute bottom-4 left-4 right-4 md:top-12 md:left-12 md:right-auto md:bottom-auto md:w-96 bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-2xl border border-white/50 transition-transform transform hover:scale-[1.02]">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-brand-red p-2 rounded-lg text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 font-display">MJ Sede</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Endereço</p>
+                                <p class="text-gray-800 font-medium">Av. Engenheiro Humberto Monte, 2929 - PICI<br>FORTALEZA - CE, CEP 60.440-5932</p>
+                            </div>
+                            
+                            <div class="w-full h-px bg-gray-200"></div>
+
+                            <div>
+                                <p class="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Contato</p>
+                                <a href="tel:+558587011482" class="block text-gray-800 font-medium hover:text-brand-red transition-colors">(85) 9 8701-1482</a>
+                                <a href="mailto:contato@mjservicos.com" class="block text-gray-800 font-medium hover:text-brand-red transition-colors">mjterceiriza@gmail.com</a>
+                            </div>
+
+                            <div class="pt-4">
+                                <a href="https://maps.google.com" target="_blank" class="block w-full text-center bg-brand-dark text-white py-3 rounded-lg font-bold hover:bg-brand-red transition-colors shadow-lg">
+                                    Ver no GPS
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-black text-white py-12 border-t-4 border-brand-red">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <h4 class="text-2xl font-extrabold mb-2 font-display">M<span class="text-brand-red">J</span></h4>
+                    <p class="text-gray-400 text-sm">Qualidade técnica que você sente no ar.</p>
+                </div>
+                
+                <div class="flex gap-4">
+                      <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-brand-red transition-colors">
+                        <span class="sr-only">Facebook</span>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                      </a>
+                      <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-brand-red transition-colors">
+                        <span class="sr-only">Instagram</span>
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                      </a>
+                </div>
+            </div>
+            <div class="text-center text-gray-600 text-xs mt-8">
+                © 2025 MJ Terceirização & Serviços. Todos os direitos reservados.
+            </div>
+        </footer>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
